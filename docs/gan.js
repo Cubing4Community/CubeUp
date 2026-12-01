@@ -16,6 +16,7 @@ import('https://cdn.cubing.net/v0/js/cubing/twisty').then(({ TwistyPlayer }) => 
     background: 'none',
     controlPanel: 'none',
     hintFacelets: 'none',
+    tempoScale: 7.5, // quick turns so the display keeps up with fast solving
 
   });
   $('cube-view').append(player);
