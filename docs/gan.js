@@ -85,6 +85,8 @@ form.addEventListener('submit', async (e) => {
     button.textContent = 'Disconnect';
     say('Connected. Turn a face to check. No moves means the MAC address is wrong.');
     try { if (mac) localStorage.setItem(KEY, mac); } catch { /* storage blocked */ }
+    // The library drops all moves until it has received the cube state once.
+    await conn.sendCubeCommand({ type: 'REQUEST_FACELETS' });
     await conn.sendCubeCommand({ type: 'REQUEST_BATTERY' });
   } catch (err) {
     console.error(err);
