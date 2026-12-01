@@ -43,6 +43,7 @@ function disconnected() {
 
 function onEvent(event) {
   if (event.type === 'MOVE') {
+    player?.experimentalAddMove(event.move);
     moves = [...moves, event.move].slice(-12);
     $('cube-moves').textContent = moves.join(' ');
   } else if (event.type === 'BATTERY') {
@@ -76,6 +77,8 @@ form.addEventListener('submit', async (e) => {
     const { connectGanCube } = await load();
     conn = await connectGanCube(async () => mac || null);
     moves = [];
+    // shortcut: assumes the cube starts solved; read FACELETS events to sync a scrambled cube.
+    if (player) player.alg = '';
     $('cube-moves').textContent = '—';
     conn.events$.subscribe(onEvent);
     status(`Connected: ${conn.deviceName}`);
