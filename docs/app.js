@@ -5,19 +5,23 @@ let vsTimer;
 // Loaded on demand so navigation still works if the CDN is unreachable.
 // shortcut: each browser makes its own scramble; real 1v1 needs a server to send one to both.
 let scrambleId = 0;
-async function newScramble() {
+async function newScramble(target = 'scramble') {
   const id = ++scrambleId;
-  const out = document.getElementById('scramble');
+  const out = document.getElementById(target);
   out.textContent = 'Generating…';
-  let text;
+  let text, ok = false;
   try {
     const { randomScrambleForEvent } = await import('https://cdn.cubing.net/v0/js/cubing/scramble');
     text = (await randomScrambleForEvent('333')).toString();
+    ok = true;
   } catch (err) {
     console.error(err);
     text = 'Could not generate. Check your connection and reload the page.';
   }
-  if (id === scrambleId) out.textContent = text;
+  if (id !== scrambleId) return;
+  out.textContent = text;
+  // practice.js listens for this to follow the scramble move by move.
+  if (ok) document.dispatchEvent(new CustomEvent('scramble', { detail: { target, text } }));
 }
 
 function route(focus) {
@@ -33,6 +37,7 @@ function route(focus) {
   document.title = `${view.dataset.title} · CubeUp`;
   if (focus) view.querySelector('h1').focus();
   if (view.dataset.view === 'arena') newScramble();
+  if (view.dataset.view === 'practice') newScramble('practice-scramble');
 }
 
 document.addEventListener('click', (e) => {
@@ -55,4 +60,6 @@ vs.querySelector('form').addEventListener('submit', stopVs);
 vs.addEventListener('cancel', stopVs);
 
 addEventListener('hashchange', () => { stopVs(); route(true); });
+document.getElementById('new-scramble').addEventListener('click', () =>
+newScramble('practice-scramble'));
 route(false);

@@ -8,6 +8,6 @@ const views = all(/data-view="([^"]*)"/g);
 const dialogs = all(/<dialog id="([^"]+)"/g);
 for (const r of all(/href="#\/([^"]*)"/g)) assert(views.includes(r), `no view for #/${r}`);
 for (const d of all(/data-open="([^"]+)"/g)) assert(dialogs.includes(d), `no dialog "${d}"`);
-assert.equal(views.length, 6);
+assert.equal(views.length, 7);
 assert.equal(dialogs.length, 4);
 console.log('ok');

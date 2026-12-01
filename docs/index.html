@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
   <script type="module" src="gan.js"></script>
+  <script type="module" src="practice.js"></script>
 </head>
 <body>
   <header>
     <nav aria-label="Main">
       <a href="#/">CubeUp</a>
       <a href="#/dashboard">Dashboard</a>
+      <a href="#/practice">Practice</a>
       <a href="#/play">Play</a>
       <a href="#/leaderboard">Leaderboard</a>
       <a href="#/profile">Profile</a>
@@ -44,6 +46,13 @@
       </div>
     </section>
 
+    <section data-view="practice" data-title="Practice room" hidden>
+      <h1 tabindex="-1">Practice room</h1>
+      <p>Scramble: <span id="practice-scramble">-</span></p>
+      <p role="status" id="practice-hint"></p>
+      <div class="actions"><button class="primary" id="new-scramble">New Scramble </button></div>
+      <div id="practice-cube"></div>
+    </section>
     <section data-view="play" data-title="Matchmaking" hidden>
       <h1 tabindex="-1">Matchmaking</h1>
       <div class="grid"><div class="card"><h2>Looking for a rival…</h2><p>Preview only. No real matchmaking yet.</p>

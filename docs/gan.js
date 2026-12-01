@@ -9,17 +9,20 @@ const input = $('cube-mac');
 const button = $('cube-connect');
 let lib, conn, moves = [];
 
-let player;
+// One 3D cube per spot. Never move a player: it builds a new 3D view each time it is re-added.
+let players = [];
 import('https://cdn.cubing.net/v0/js/cubing/twisty').then(({ TwistyPlayer }) => {
-  player = new TwistyPlayer({
-    puzzle: "3x3x3",
-    background: 'none',
-    controlPanel: 'none',
-    hintFacelets: 'none',
-    tempoScale: 7.5, // quick turns so the display keeps up with fast solving
-
+  players = ['cube-view', 'practice-cube'].map((spot) => {
+    const p = new TwistyPlayer({
+      puzzle: '3x3x3',
+      background: 'none',
+      controlPanel: 'none',
+      hintFacelets: 'none',
+      tempoScale: 7.5, // quick turns so the display keeps up with fast solving
+    });
+    $(spot).append(p);
+    return p;
   });
-  $('cube-view').append(player);
 }).catch(console.error);
   
 try { input.value = localStorage.getItem(KEY) ?? ''; } catch { /* storage blocked */ }
@@ -44,7 +47,8 @@ function disconnected() {
 
 function onEvent(event) {
   if (event.type === 'MOVE') {
-    player?.experimentalAddMove(event.move);
+    players.forEach((p) => p.experimentalAddMove(event.move));
+    document.dispatchEvent(new CustomEvent('cube-move', { detail: event.move }));
     moves = [...moves, event.move].slice(-12);
     $('cube-moves').textContent = moves.join(' ');
   } else if (event.type === 'BATTERY') {
@@ -79,7 +83,7 @@ form.addEventListener('submit', async (e) => {
     conn = await connectGanCube(async () => mac || null);
     moves = [];
     // shortcut: assumes the cube starts solved; read FACELETS events to sync a scrambled cube.
-    if (player) player.alg = '';
+    players.forEach((p) => { p.alg = ''; });
     $('cube-moves').textContent = '—';
     conn.events$.subscribe(onEvent);
     status(`Connected: ${conn.deviceName}`);

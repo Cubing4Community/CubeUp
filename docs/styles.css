@@ -72,3 +72,11 @@ summary { cursor: pointer; color: var(--deep); margin-bottom: 8px; }
 
 /* ==== Cube view ==== */
 twisty-player {width: 100%; height: 260px; }
+
+/* ===== Practice scramble tracking ===== */
+#practice-scramble { display: inline-flex; flex-wrap: wrap; gap: 4px 8px; font: 1.2rem ui-monospace, monospace; vertical-align: top; }
+.move { padding: 0 4px; border-radius: 6px; color: var(--ink); }
+.move.done { color: var(--soft); text-decoration: line-through; }
+.move.current { outline: 2px solid var(--deep); }
+.move.half { background: linear-gradient(90deg, var(--mist) 50%, transparent 50%); outline: 2px solid var(--deep); }
+.move.wrong { background: #b3261e; color: var(--white); }
