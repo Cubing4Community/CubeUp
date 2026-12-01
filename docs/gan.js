@@ -9,6 +9,18 @@ const input = $('cube-mac');
 const button = $('cube-connect');
 let lib, conn, moves = [];
 
+let player;
+import('https://cdn.cubing.net/v0/js/cubing/twisty').then(({ TwistyPlayer }) => {
+  player = new TwistyPlayer({
+    puzzle: "3x3x3",
+    background: 'none',
+    controlPanel: 'none',
+    hintFacelets: 'none',
+
+  });
+  $('cube-view').append(player);
+}).catch(console.error);
+  
 try { input.value = localStorage.getItem(KEY) ?? ''; } catch { /* storage blocked */ }
 
 // Load early: the Bluetooth picker must open soon after the click.
