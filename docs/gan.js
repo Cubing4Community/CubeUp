@@ -19,12 +19,20 @@ import('https://cdn.cubing.net/v0/js/cubing/twisty').then(({ TwistyPlayer }) => 
       controlPanel: 'none',
       hintFacelets: 'none',
       tempoScale: 7.5, // quick turns so the display keeps up with fast solving
+      visualization: 'PG3D', // crisper black-plastic look
+      backView: 'top-right', // small mirrored view of the hidden faces
     });
     $(spot).append(p);
     return p;
   });
 }).catch(console.error);
   
+// Reset only the on-screen cube and the scramble; the real cube keeps its own state.
+$('reset-cube').addEventListener('click', () => {
+  players.forEach((p) => { p.alg = ''; });
+  $('new-scramble').click();
+});
+
 try { input.value = localStorage.getItem(KEY) ?? ''; } catch { /* storage blocked */ }
 
 // Load early: the Bluetooth picker must open soon after the click.

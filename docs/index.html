@@ -48,11 +48,44 @@
 
     <section data-view="practice" data-title="Practice room" hidden>
       <h1 tabindex="-1">Practice room</h1>
-      <p>Scramble: <span id="practice-scramble">-</span></p>
-      <p role="status" id="practice-hint"></p>
-      <p class="big" id="practice-time">0.00</p>
-      <div class="actions"><button class="primary" id="new-scramble">New Scramble </button></div>
-      <div id="practice-cube"></div>
+      <div class="practice">
+        <div class="card">
+          <p class="label">Scramble</p>
+          <div id="practice-scramble">-</div>
+          <p class="label" id="practice-phase"></p>
+          <p class="big" id="practice-time">0.00</p>
+          <p id="practice-stat" class="label"></p>
+          <p role="status" id="practice-hint"></p>
+          <div class="actions">
+            <button class="primary" id="new-scramble">New scramble</button>
+            <button id="reset-cube">Reset cube</button>
+            <button data-open="pair">Connect cube</button>
+          </div>
+          <p class="label">Cube: <span data-cube-status>Not connected</span></p>
+        </div>
+        <div class="card" id="practice-cube"></div>
+      </div>
+
+      <div class="card session">
+        <div class="session-bar">
+          <label class="label" for="session-select">Session</label>
+          <select id="session-select"></select>
+          <button id="session-new">New session</button>
+          <button id="session-rename">Rename</button>
+          <button id="export-session">Export CSV</button>
+          <button id="export-all">Export all sessions</button>
+          <button id="session-delete">Delete session</button>
+        </div>
+        <p id="session-note" hidden>Solves are not being saved: this browser is blocking storage.</p>
+        <div class="stats" id="stats"></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>#</th><th>Time</th><th>Moves</th><th>TPS</th><th>Scramble</th><th></th></tr></thead>
+            <tbody id="solves"></tbody>
+          </table>
+        </div>
+        <p id="solves-empty">No solves yet. Scramble your cube and solve it to start this session.</p>
+      </div>
     </section>
     <section data-view="play" data-title="Matchmaking" hidden>
       <h1 tabindex="-1">Matchmaking</h1>
@@ -109,6 +142,22 @@
     <p>Status: <span data-cube-status>Not connected</span><br>
       Battery: <span id="cube-battery">—</span><br>
       Last moves: <span id="cube-moves">—</span></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="solve-detail" aria-label="Solve details">
+    <h2 id="detail-title"></h2>
+    <p class="big" id="detail-time"></p>
+    <p id="detail-meta"></p>
+    <table>
+      <thead><tr><th>Stage</th><th>Split</th><th>Total</th></tr></thead>
+      <tbody id="detail-splits"></tbody>
+    </table>
+    <p id="detail-no-splits" hidden>No splits were recorded for this solve.</p>
+    <p class="label">Scramble</p>
+    <p class="mono" id="detail-scramble"></p>
+    <p class="label">Solution</p>
+    <p class="mono" id="detail-solution"></p>
     <form method="dialog"><button>Close</button></form>
   </dialog>
 

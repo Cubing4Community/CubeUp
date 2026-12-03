@@ -60,6 +60,5 @@ vs.querySelector('form').addEventListener('submit', stopVs);
 vs.addEventListener('cancel', stopVs);
 
 addEventListener('hashchange', () => { stopVs(); route(true); });
-document.getElementById('new-scramble').addEventListener('click', () =>
-newScramble('practice-scramble'));
+document.getElementById('new-scramble').addEventListener('click', () => newScramble('practice-scramble'));
 route(false);
