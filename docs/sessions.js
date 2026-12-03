@@ -80,17 +80,21 @@ export function compress(moves) {
   return out.map(({ face, q }) => face + ['', '', '2', "'"][q]).join(' ');
 }
 
+// Turns in a solution ("R2" is one turn) and turns per second.
+export const moveCount = (alg) => alg.split(' ').filter(Boolean).length;
+export const tps = (moves, ms) => (ms > 0 ? moves / (ms / 1000) : 0);
+
 const text = (v) => `"${String(v).replaceAll('"', '""')}"`;
 // A name starting with = + - @ would run as a formula in a spreadsheet.
 const name = (v) => text(/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
 
 export function toCsv(sessions) {
-  const rows = ['session,solve,date,time,penalty,result,scramble,solution,splits'];
+  const rows = ['session,solve,date,time,penalty,result,moves,tps,scramble,solution,splits'];
   for (const s of sessions) {
     s.solves.forEach((v, i) => {
       const f = finalMs(v);
       rows.push([name(s.name), i + 1, text(v.date), secs(v.ms), text(v.penalty || ''),
-        Number.isFinite(f) ? secs(f) : 'DNF', text(v.scramble), text(v.solution),
+        Number.isFinite(f) ? secs(f) : 'DNF', moveCount(v.solution), tps(moveCount(v.solution), v.ms).toFixed(2), text(v.scramble), text(v.solution),
         text((v.splits ?? []).map((x) => `${x.name} ${secs(x.ms)}`).join(' | '))].join(','));
     });
   }

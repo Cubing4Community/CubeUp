@@ -1,6 +1,6 @@
 // Practice room: follows the smart cube through the scramble, times the solve and saves it to a session.
 import {
-  loadStore, saveStore, addSession, removeSession, fmt, finalMs, average, best, mean, compress, toCsv,
+  loadStore, saveStore, addSession, removeSession, fmt, finalMs, average, best, mean, compress, toCsv, moveCount, tps,
 } from './sessions.js';
 import { SplitTracker } from './splits.js';
 
@@ -8,6 +8,7 @@ const $ = (id) => document.getElementById(id);
 const out = $('practice-scramble');
 const hint = $('practice-hint');
 const clock = $('practice-time');
+const stat = $('practice-stat');
 const label = $('practice-phase');
 
 // Quarter turns clockwise: U = 1, U2 = 2, U' = 3.
@@ -60,6 +61,8 @@ function tick() {
     clock.textContent = left > 0 ? Math.ceil(left) : lateness(now);
   } else if (phase === 'solve') {
     clock.textContent = fmt(now - solveStart);
+    const n = moveCount(compress(solveMoves));
+    stat.textContent = `${n} moves · ${tps(n, now - solveStart).toFixed(2)} TPS`;
   } else {
     return;
   }
@@ -171,6 +174,7 @@ function solveMove(move) {
   const ms = now - solveStart;
   const solve = { ms, penalty, scramble: text, solution: compress(solveMoves), date: new Date().toISOString(), ...tracker.finish(ms) };
   clock.textContent = penalty === 'DNF' ? `DNF (${fmt(solve.ms)})` : `${fmt(finalMs(solve))}${penalty ? '+' : ''}`;
+  stat.textContent = `${moveCount(solve.solution)} moves · ${tps(moveCount(solve.solution), ms).toFixed(2)} TPS`;
   current().solves.push(solve);
   hint.textContent = '';
   persist();
@@ -214,7 +218,6 @@ function timeButton(v, i) {
 }
 
 const CROSS = { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' }; // standard colours, white on top
-const moveCount = (alg) => alg.split(' ').filter(Boolean).length;
 
 function showSolve(i) {
   const v = current().solves[i];
@@ -222,7 +225,7 @@ function showSolve(i) {
   $('detail-time').textContent = `${fmt(finalMs(v))}${v.penalty === '+2' ? '+' : ''}`;
   $('detail-time').dataset.penalty = v.penalty;
   const n = moveCount(v.solution);
-  $('detail-meta').textContent = [new Date(v.date).toLocaleString(), `${n} moves`, `${(n / (v.ms / 1000)).toFixed(2)} TPS`,
+  $('detail-meta').textContent = [new Date(v.date).toLocaleString(), `${n} moves`, `${tps(n, v.ms).toFixed(2)} TPS`,
     v.penalty ? `penalty ${v.penalty}` : '', v.cross ? `cross on ${CROSS[v.cross]}` : ''].filter(Boolean).join(' · ');
   $('detail-splits').replaceChildren(...(v.splits ?? []).map((sp, k) => {
     const row = document.createElement('tr');
@@ -240,6 +243,7 @@ function renderSession() {
   $('session-select').replaceChildren(...store.sessions.map((x) => new Option(`${x.name} (${x.solves.length})`, x.id)));
   $('session-select').value = s.id;
   const stats = [['Solves', s.solves.length], ['Best', fmt(best(s.solves))], ['Mean', fmt(mean(s.solves))],
+    ['Avg TPS', s.solves.length ? (s.solves.reduce((a, v) => a + tps(moveCount(v.solution), v.ms), 0) / s.solves.length).toFixed(2) : '—'],
     ['Ao5', fmt(average(s.solves, 5))], ['Ao12', fmt(average(s.solves, 12))]];
   $('stats').replaceChildren(...stats.map(([k, v]) => {
     const box = el('div', '');
@@ -253,6 +257,7 @@ function renderSession() {
     del.setAttribute('aria-label', `Delete solve ${i + 1}`);
     const cell = (node) => { const td = document.createElement('td'); td.append(node); return td; };
     row.append(cell(el('span', i + 1)), cell(timeButton(v, i)),
+      cell(el('span', moveCount(v.solution))), cell(el('span', tps(moveCount(v.solution), v.ms).toFixed(2))),
       cell(el('span', v.scramble, 'mono')), cell(del));
     return row;
   }).reverse());

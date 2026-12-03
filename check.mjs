@@ -45,8 +45,11 @@ assert.equal(S.saveStore(store, { setItem() { throw new Error('blocked'); } }), 
 S.removeSession(store, store.current);
 assert.equal(store.sessions.length, 1);
 const csv = S.toCsv([{ name: '=x', solves: [mk(12.34, '+2')] }]);
-assert(csv.startsWith('session,solve,date,time,penalty,result,scramble,solution,splits\r\n'));
-assert(csv.includes('"\'=x",1,"d",12.34,"+2",14.34,"R U\'","U R",""'), csv);
+assert(csv.startsWith('session,solve,date,time,penalty,result,moves,tps,scramble,solution,splits\r\n'));
+assert(csv.includes('"\'=x",1,"d",12.34,"+2",14.34,2,0.16,"R U\'","U R",""'), csv);
+assert.equal(S.moveCount("R2 U'"), 2);
+assert.equal(S.tps(10, 5000), 2);
+assert.equal(S.tps(10, 0), 0);
 const withSplits = { ...mk(12.34), splits: [{ name: 'Cross', ms: 3000 }, { name: 'F2L', ms: 8500 }] };
 assert(S.toCsv([{ name: 's', solves: [withSplits] }]).includes('"Cross 3.00 | F2L 8.50"'));
 
