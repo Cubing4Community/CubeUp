@@ -253,7 +253,7 @@ function renderSession() {
     del.setAttribute('aria-label', `Delete solve ${i + 1}`);
     const cell = (node) => { const td = document.createElement('td'); td.append(node); return td; };
     row.append(cell(el('span', i + 1)), cell(timeButton(v, i)),
-      cell(el('span', v.scramble, 'mono')), cell(el('span', v.solution, 'mono')), cell(del));
+      cell(el('span', v.scramble, 'mono')), cell(del));
     return row;
   }).reverse());
   $('solves-empty').hidden = s.solves.length > 0;
