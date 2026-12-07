@@ -1,5 +1,6 @@
-// GAN smart cube over Web Bluetooth. Decryption is handled by gan-web-bluetooth (MIT).
-const LIB = 'https://cdn.jsdelivr.net/npm/gan-web-bluetooth@3.0.2/+esm';
+// Smart cubes (GAN, QiYi, MoYu, GoCube, Giiker) over Web Bluetooth.
+// Brand detection and decryption: smartcube-web-bluetooth (MIT), built into vendor/ at a pinned commit.
+const LIB = './vendor/smartcube-web-bluetooth.js';
 const MAC = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
 const KEY = 'cubeup.mac'; // kept in this browser only, never in the repo
 
@@ -87,20 +88,21 @@ form.addEventListener('submit', async (e) => {
       return;
     }
     say('Wake your cube, then choose it in the Bluetooth list.');
-    const { connectGanCube } = await load();
-    conn = await connectGanCube(async () => mac || null);
+    const { connectSmartCube } = await load();
+    // The brand is detected from the cube's Bluetooth name. QiYi usually finds its address on its own.
+    conn = await connectSmartCube(async () => mac || null);
     moves = [];
     // shortcut: assumes the cube starts solved; read FACELETS events to sync a scrambled cube.
     players.forEach((p) => { p.alg = ''; });
     $('cube-moves').textContent = '—';
     conn.events$.subscribe(onEvent);
-    status(`Connected: ${conn.deviceName}`);
+    status(`Connected: ${conn.protocol.name} (${conn.deviceName})`);
     button.textContent = 'Disconnect';
     say('Connected. Turn a face to check. No moves means the MAC address is wrong.');
     try { if (mac) localStorage.setItem(KEY, mac); } catch { /* storage blocked */ }
-    // The library drops all moves until it has received the cube state once.
-    await conn.sendCubeCommand({ type: 'REQUEST_FACELETS' });
-    await conn.sendCubeCommand({ type: 'REQUEST_BATTERY' });
+    // GAN drops all moves until it has received the cube state once. Not every brand has both.
+    if (conn.capabilities.facelets) await conn.sendCommand({ type: 'REQUEST_FACELETS' });
+    if (conn.capabilities.battery) await conn.sendCommand({ type: 'REQUEST_BATTERY' });
   } catch (err) {
     console.error(err);
     if (err.name === 'NotFoundError') say('No cube chosen.');
