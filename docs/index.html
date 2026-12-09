@@ -63,6 +63,20 @@
         <p class="box-foot"><button class="link" id="jump-solves">All solves ↓</button></p>
       </aside>
       <div class="box timer-main">
+        <div class="tabs" role="tablist" aria-label="Cube type">
+          <button role="tab" id="tab-smart" aria-selected="true" aria-controls="timer-panel">Smart cube</button>
+          <button role="tab" id="tab-virtual" aria-selected="false" aria-controls="timer-panel" tabindex="-1">Virtual cube</button>
+        </div>
+        <div id="timer-panel" role="tabpanel" aria-labelledby="tab-smart">
+        <p class="small mode-info" id="smart-info">Cube: <span data-cube-status>Not connected</span> · <button class="link" data-open="pair">Connect</button></p>
+        <p class="small mode-info keymap" id="virtual-keys" hidden>
+          <kbd>J</kbd> <kbd>F</kbd> U U′ ·
+          <kbd>I</kbd> <kbd>K</kbd> R R′ ·
+          <kbd>D</kbd> <kbd>E</kbd> L L′ ·
+          <kbd>H</kbd> <kbd>G</kbd> F F′ ·
+          <kbd>S</kbd> <kbd>L</kbd> D D′ ·
+          <kbd>W</kbd> <kbd>O</kbd> B B′
+        </p>
         <div id="practice-scramble">-</div>
         <p class="small" id="practice-phase"></p>
         <p id="practice-time">0.00</p>
@@ -71,17 +85,8 @@
         <div class="actions">
           <button class="primary" id="new-scramble">New scramble</button>
           <button id="reset-cube">Reset cube</button>
-          <button id="virtual-toggle" aria-pressed="false">Virtual cube: off</button>
         </div>
-        <p class="small keymap" id="virtual-keys" hidden>
-          Turn with your keyboard:
-          <kbd>J</kbd> <kbd>F</kbd> U U′ ·
-          <kbd>I</kbd> <kbd>K</kbd> R R′ ·
-          <kbd>D</kbd> <kbd>E</kbd> L L′ ·
-          <kbd>H</kbd> <kbd>G</kbd> F F′ ·
-          <kbd>S</kbd> <kbd>L</kbd> D D′ ·
-          <kbd>W</kbd> <kbd>O</kbd> B B′
-        </p>
+        </div>
       </div>
       <div class="box" id="practice-cube" aria-label="3D view of your cube"></div>
       </div>

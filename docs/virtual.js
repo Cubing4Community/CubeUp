@@ -1,4 +1,4 @@
-// Virtual cube: turn the on-screen cube with the keyboard, using csTimer's key layout.
+// Virtual cube: the Timer's second tab. Turn the on-screen cube with the keyboard, using csTimer's key layout.
 // Moves go out as 'cube-move' events, exactly like a smart cube, so tracking, timing and splits all work.
 // shortcut: face turns only; csTimer's rotation and wide-move keys are left out because the
 // scramble tracker and split detection assume the cube is never rotated.
@@ -12,26 +12,39 @@ const KEYS = {
 };
 const STORE = 'cubeup.virtual';
 
-const button = document.getElementById('virtual-toggle');
-const keys = document.getElementById('virtual-keys');
+const $ = (id) => document.getElementById(id);
+const tabs = { smart: $('tab-smart'), virtual: $('tab-virtual') };
 let on = false;
 
-function set(value) {
-  on = value;
-  button.setAttribute('aria-pressed', String(on));
-  button.textContent = on ? 'Virtual cube: on' : 'Virtual cube: off';
-  keys.hidden = !on;
+function set(virtual, focus) {
+  on = virtual;
+  for (const [name, tab] of Object.entries(tabs)) {
+    const selected = (name === 'virtual') === on;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && focus) tab.focus();
+  }
+  $('timer-panel').setAttribute('aria-labelledby', on ? 'tab-virtual' : 'tab-smart');
+  $('virtual-keys').hidden = !on;
+  $('smart-info').hidden = on;
   try { localStorage.setItem(STORE, on ? '1' : '0'); } catch { /* storage blocked */ }
 }
 
 let saved = false;
 try { saved = localStorage.getItem(STORE) === '1'; } catch { /* storage blocked */ }
-set(saved);
+set(saved, false);
 
-button.addEventListener('click', () => {
-  set(!on);
-  button.blur(); // so the next key turns the cube instead of pressing this button again
+tabs.smart.addEventListener('click', () => set(false, false));
+tabs.virtual.addEventListener('click', () => {
+  set(true, false);
+  tabs.virtual.blur(); // so the next letter turns the cube instead of acting on the tab
 });
+// Arrow keys move between tabs, as tabs usually do.
+for (const tab of Object.values(tabs)) {
+  tab.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); set(!on, true); }
+  });
+}
 
 addEventListener('keydown', (e) => {
   if (!on || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
