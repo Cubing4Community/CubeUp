@@ -247,12 +247,12 @@ function renderSession() {
     ['Ao5', fmt(average(s.solves, 5))], ['Ao12', fmt(average(s.solves, 12))]];
   $('stats').replaceChildren(...stats.map(([k, v]) => {
     const box = el('div', '');
-    box.append(el('span', k, 'label'), el('b', v));
+    box.append(el('dt', k, 'label'), el('dd', v));
     return box;
   }));
   $('solves').replaceChildren(...s.solves.map((v, i) => {
     const row = document.createElement('tr');
-    const del = el('button', '×');
+    const del = el('button', 'Delete');
     del.dataset.index = i;
     del.setAttribute('aria-label', `Delete solve ${i + 1}`);
     const cell = (node) => { const td = document.createElement('td'); td.append(node); return td; };

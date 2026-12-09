@@ -12,173 +12,146 @@
 <body>
   <header>
     <nav aria-label="Main">
-      <a href="#/">CubeUp</a>
-      <a href="#/dashboard">Dashboard</a>
-      <a href="#/practice">Practice</a>
+      <a href="#/" class="brand">CubeUp</a>
+      <a href="#/">Timer</a>
+      <a href="#/solves">Solves</a>
       <a href="#/play">Play</a>
       <a href="#/leaderboard">Leaderboard</a>
-      <a href="#/profile">Profile</a>
-      <button data-open="pair">Connect cube</button>
-      <button data-open="auth">Log in</button>
+      <button data-open="pair" class="cube-button">Cube: <span data-cube-status>Not connected</span></button>
     </nav>
   </header>
 
   <main>
-    <section data-view="" data-title="Home">
-      <h1 tabindex="-1">Race real cubes, head to head.</h1>
-      <p>Ranked 1v1 speedcubing for Bluetooth smart cubes.</p>
-      <div class="actions"><button class="primary" data-open="pair">Connect smart cube</button><a href="#/dashboard">Go to dashboard</a></div>
-      <div class="grid">
-        <div class="card"><h2>1. Connect</h2><p>Pair your cube over Bluetooth.</p></div>
-        <div class="card"><h2>2. Match</h2><p>Find a rival near your rating.</p></div>
-        <div class="card"><h2>3. Solve</h2><p>Same scramble. Fastest time wins.</p></div>
-      </div>
-    </section>
-
-    <section data-view="dashboard" data-title="Dashboard" hidden>
-      <h1 tabindex="-1">Dashboard</h1>
-      <div class="actions"><a class="primary" href="#/play">Ranked 1v1</a><a href="#/play">Casual Quick Play</a></div>
-      <div class="grid">
-        <div class="card"><h2>Rating</h2><p class="big">—</p></div>
-        <div class="card"><h2>Best single</h2><p class="big">—</p></div>
-        <div class="card"><h2>Win rate</h2><p class="big">—</p></div>
-        <div class="card"><h2>Cube</h2><p data-cube-status>Not connected</p></div>
-      </div>
-    </section>
-
-    <section data-view="practice" data-title="Practice room" hidden>
-      <h1 tabindex="-1">Practice room</h1>
-      <div class="practice">
-        <div class="card">
-          <p class="label">Scramble</p>
-          <div id="practice-scramble">-</div>
-          <p class="label" id="practice-phase"></p>
-          <p class="big" id="practice-time">0.00</p>
-          <p id="practice-stat" class="label"></p>
-          <p role="status" id="practice-hint"></p>
-          <div class="actions">
-            <button class="primary" id="new-scramble">New scramble</button>
-            <button id="reset-cube">Reset cube</button>
-            <button data-open="pair">Connect cube</button>
-          </div>
-          <p class="label">Cube: <span data-cube-status>Not connected</span></p>
+    <section data-view="" data-title="Timer" class="timer">
+      <h1 tabindex="-1" class="visually-hidden">Timer</h1>
+      <div class="timer-main">
+        <h2 class="small">Scramble</h2>
+        <div id="practice-scramble">-</div>
+        <p class="small" id="practice-phase"></p>
+        <p id="practice-time">0.00</p>
+        <p class="small" id="practice-stat"></p>
+        <p role="status" id="practice-hint"></p>
+        <div class="actions">
+          <button class="primary" id="new-scramble">New scramble</button>
+          <button id="reset-cube">Reset cube</button>
         </div>
-        <div class="card" id="practice-cube"></div>
       </div>
-
-      <div class="card session">
-        <div class="session-bar">
-          <label class="label" for="session-select">Session</label>
-          <select id="session-select"></select>
-          <button id="session-new">New session</button>
-          <button id="session-rename">Rename</button>
-          <button id="export-session">Export CSV</button>
-          <button id="export-all">Export all sessions</button>
-          <button id="session-delete">Delete session</button>
-        </div>
-        <p id="session-note" hidden>Solves are not being saved: this browser is blocking storage.</p>
-        <div class="stats" id="stats"></div>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>#</th><th>Time</th><th>Moves</th><th>TPS</th><th>Scramble</th><th></th></tr></thead>
-            <tbody id="solves"></tbody>
-          </table>
-        </div>
-        <p id="solves-empty">No solves yet. Scramble your cube and solve it to start this session.</p>
-      </div>
-    </section>
-    <section data-view="play" data-title="Matchmaking" hidden>
-      <h1 tabindex="-1">Matchmaking</h1>
-      <div class="grid"><div class="card"><h2>Looking for a rival…</h2><p>Preview only. No real matchmaking yet.</p>
-        <div class="actions"><button class="primary" data-open="vs">Simulate match found</button><a href="#/dashboard">Cancel</a></div></div></div>
+      <div id="practice-cube" aria-label="3D view of your cube"></div>
     </section>
 
-    <section data-view="arena" data-title="1v1 Arena" hidden>
-      <h1 tabindex="-1">1v1 Arena</h1>
+    <section data-view="solves" data-title="Solves" hidden>
+      <h1 tabindex="-1">Solves</h1>
+      <div class="row">
+        <label for="session-select">Session</label>
+        <select id="session-select"></select>
+        <button id="session-new">New session</button>
+      </div>
+      <p id="session-note" class="error" hidden>Solves are not being saved: this browser is blocking storage.</p>
+      <dl class="stats" id="stats"></dl>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>#</th><th>Time (s)</th><th>Moves</th><th>TPS</th><th>Scramble</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="solves"></tbody>
+        </table>
+      </div>
+      <p id="solves-empty">No solves yet. Time one on the <a href="#/">Timer</a>.</p>
+      <h2>This session</h2>
+      <div class="row">
+        <button id="session-rename">Rename</button>
+        <button id="export-session">Export CSV</button>
+        <button id="session-delete">Delete session</button>
+      </div>
+      <p><button id="export-all">Export all sessions as CSV</button></p>
+      <p class="small">Solves are saved in this browser only. Clearing site data deletes them, so export a CSV to keep a copy.</p>
+    </section>
+
+    <section data-view="play" data-title="Play" hidden>
+      <h1 tabindex="-1">Play</h1>
+      <p>Race someone on the same scramble. Online matchmaking is not built yet, so this is a preview.</p>
+      <p><button class="primary" data-open="vs">Try a practice match</button></p>
+    </section>
+
+    <section data-view="arena" data-title="Match" hidden>
+      <h1 tabindex="-1">Match</h1>
       <p aria-live="polite">Scramble: <span id="scramble">—</span></p>
-      <div class="grid">
-        <div class="card"><h2>You</h2><p class="big">0.00</p></div>
-        <div class="card"><h2>Rival</h2><p class="big">0.00</p></div>
-      </div>
-      <div class="actions"><button class="primary" data-open="result">Finish match</button></div>
+      <table class="versus">
+        <thead><tr><th>Player</th><th>Time (s)</th></tr></thead>
+        <tbody><tr><td>You</td><td>0.00</td></tr><tr><td>Rival</td><td>0.00</td></tr></tbody>
+      </table>
+      <p><button class="primary" data-open="result">Finish match</button></p>
     </section>
 
     <section data-view="leaderboard" data-title="Leaderboard" hidden>
       <h1 tabindex="-1">Leaderboard</h1>
-      <div class="grid"><div class="card scroll"><table><thead><tr><th>Rank</th><th>Player</th><th>Tier</th><th>Rating</th></tr></thead><tbody><tr><td colspan="4">No ranked players yet</td></tr></tbody></table></div></div>
-    </section>
-
-    <section data-view="profile" data-title="Profile" hidden>
-      <h1 tabindex="-1">Profile and Smart Cube Manager</h1>
-      <div class="grid">
-        <div class="card"><h2>Player</h2><p>Not logged in</p></div>
-        <div class="card"><h2>Records</h2><p>No solves yet</p></div>
-        <div class="card"><h2>Smart cube</h2><p data-cube-status>Not connected</p><button data-open="pair">Manage cube</button></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Rank</th><th>Player</th><th>Rating</th></tr></thead>
+          <tbody><tr><td colspan="3">No ranked players yet. Ranked play opens with online matchmaking.</td></tr></tbody>
+        </table>
       </div>
     </section>
   </main>
 
   <dialog id="pair" aria-label="Connect smart cube">
-    <h2>Connect smart cube</h2>
-    <p>Works with GAN, QiYi, MoYu, GoCube and Giiker cubes. QiYi support is in beta.</p>
+    <h2>Connect cube</h2>
+    <p>Works with GAN, QiYi, MoYu, GoCube and Giiker cubes in Chrome or Edge. QiYi support is in beta.</p>
     <form id="cube-form">
-      <label for="cube-mac">MAC address (leave empty to try automatically)</label>
+      <label for="cube-mac">MAC address (optional)</label>
       <input id="cube-mac" autocomplete="off" spellcheck="false" placeholder="AB:12:34:56:78:9A">
-      <div class="actions"><button id="cube-connect" class="primary">Connect</button></div>
+      <p class="small">Leave it empty to find it automatically.</p>
+      <p><button id="cube-connect" class="primary">Connect</button></p>
     </form>
     <p role="status" id="cube-message"></p>
+    <div id="cube-view"></div>
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">Status</th><td data-cube-status>Not connected</td></tr>
+        <tr><th scope="row">Battery</th><td id="cube-battery">—</td></tr>
+        <tr><th scope="row">Last moves</th><td id="cube-moves">—</td></tr>
+      </tbody>
+    </table>
     <details>
       <summary>How do I find my MAC address?</summary>
-      <p>Turn your cube to wake it, and disconnect it from any other app or device. Then use one of these:</p>
+      <p>Turn your cube to wake it, and disconnect it from any other app. Then use one of these:</p>
       <ul>
-        <li><strong>Chrome or Edge (computer):</strong> type <code>chrome://bluetooth-internals/#devices</code> in the address bar, start a scan and find your cube's name.</li>
-        <li><strong>Android:</strong> scan with a Bluetooth scanner app such as nRF Connect.</li>
-        <li><strong>Linux:</strong> run <code>bluetoothctl --timeout 15 scan on</code> in a terminal.</li>
+        <li>Chrome or Edge on a computer: go to <code>chrome://bluetooth-internals/#devices</code>, start a scan and find your cube's name.</li>
+        <li>Android: scan with a Bluetooth scanner app such as nRF Connect.</li>
+        <li>Linux: run <code>bluetoothctl --timeout 15 scan on</code>.</li>
       </ul>
-      <p>The name usually starts with GAN, MG, AiCube or QY-QYSC. The address looks like AB:12:34:56:78:9A. iPhones, iPads and Macs usually hide it. QiYi cubes usually connect without it.</p>
+      <p>The name usually starts with GAN, MG, AiCube or QY-QYSC. The address looks like AB:12:34:56:78:9A. iPhones, iPads and Macs hide it. QiYi cubes usually connect without it.</p>
     </details>
-    <div id="cube-view">
-      
-    </div>
-    <p>Status: <span data-cube-status>Not connected</span><br>
-      Battery: <span id="cube-battery">—</span><br>
-      Last moves: <span id="cube-moves">—</span></p>
     <form method="dialog"><button>Close</button></form>
   </dialog>
 
   <dialog id="solve-detail" aria-label="Solve details">
     <h2 id="detail-title"></h2>
-    <p class="big" id="detail-time"></p>
-    <p id="detail-meta"></p>
+    <p id="detail-time"></p>
+    <p class="small" id="detail-meta"></p>
     <table>
-      <thead><tr><th>Stage</th><th>Split</th><th>Total</th></tr></thead>
+      <thead><tr><th>Stage</th><th>Split (s)</th><th>Total (s)</th></tr></thead>
       <tbody id="detail-splits"></tbody>
     </table>
     <p id="detail-no-splits" hidden>No splits were recorded for this solve.</p>
-    <p class="label">Scramble</p>
+    <h3>Scramble</h3>
     <p class="mono" id="detail-scramble"></p>
-    <p class="label">Solution</p>
+    <h3>Solution</h3>
     <p class="mono" id="detail-solution"></p>
-    <form method="dialog"><button>Close</button></form>
-  </dialog>
-
-  <dialog id="auth" aria-label="Log in or sign up">
-    <h2>Log in / Sign up</h2>
-    <a href="#/dashboard">Continue to dashboard</a>
     <form method="dialog"><button>Close</button></form>
   </dialog>
 
   <dialog id="vs" aria-label="Match found">
     <h2>Match found</h2>
+    <p>Starting the match.</p>
     <form method="dialog"><button>Cancel</button></form>
   </dialog>
 
   <dialog id="result" aria-label="Match result">
     <h2>Match result</h2>
-    <a href="#/play">Rematch</a>
-    <a href="#/dashboard">Dashboard</a>
-    <a href="#/leaderboard">Leaderboard</a>
-    <a href="#/profile">Profile</a>
+    <ul class="links">
+      <li><a href="#/play">Play again</a></li>
+      <li><a href="#/leaderboard">Leaderboard</a></li>
+      <li><a href="#/">Timer</a></li>
+    </ul>
     <form method="dialog"><button>Close</button></form>
   </dialog>
 </body>
