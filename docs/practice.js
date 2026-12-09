@@ -27,9 +27,11 @@ import('https://cdn.cubing.net/v0/js/cubing/search')
   .catch(console.error);
 
 const WRONG_LIMIT = 7; // more wrong turns than this and we show the shortest way back
-const LABELS = { idle: '', scramble: 'Scramble the cube', inspect: 'Inspect', solve: 'Solve', done: 'Solved' };
+const LABELS = { idle: '', scramble: 'Scramble the cube', ready: 'Ready', inspect: 'Inspect', solve: 'Solve', done: 'Solved' };
+// virtual.js sets this; the virtual cube arrives already scrambled.
+const isVirtual = () => document.body.dataset.cubeMode === 'virtual';
 
-let phase = 'idle'; // idle → scramble → inspect → solve → done
+let phase = 'idle'; // idle → scramble (smart cube) or ready (virtual cube) → inspect → solve → done
 let text = '';      // the scramble as written
 let steps = [];     // the scramble as moves
 let step = 0;       // index of the move being done now
@@ -188,15 +190,23 @@ document.addEventListener('scramble', (e) => {
   text = e.detail.text;
   steps = text.split(' ').filter(Boolean).map(parse);
   step = 0; done = 0; extra = []; wrong = 0; offPattern = undefined; fixId++; fix = '';
-  setPhase('scramble');
+  if (isVirtual()) step = steps.length; // already applied to the virtual cube
+  setPhase(isVirtual() ? 'ready' : 'scramble');
   if (keepResult) clock.dataset.phase = 'done'; else clock.textContent = '0.00';
   render();
+  if (isVirtual()) hint.textContent = 'Scrambled. Press space to inspect, or start turning.';
 });
 
 document.addEventListener('cube-move', (e) => {
+  // Each tab listens only to its own cube.
+  if ((e.source === 'virtual') !== isVirtual()) return;
   if (phase === 'scramble') followScramble(e.detail);
+  else if (phase === 'ready') { startInspection(); solveMove(e.detail); } // turning straight away skips inspection
   else if (phase === 'inspect' || phase === 'solve') solveMove(e.detail);
 });
+
+// Space on the Virtual cube tab starts inspection.
+document.addEventListener('virtual-inspect', () => { if (phase === 'ready') startInspection(); });
 
 // ===== Sessions =====
 let store = loadStore();
