@@ -12,7 +12,7 @@
 <body>
   <header>
     <nav aria-label="Main">
-      <a href="#/" class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>CubeUp</a>
+      <a href="#/" class="brand">CubeUp</a>
       <a href="#/">Timer</a>
       <a href="#/solves">Solves</a>
       <a href="#/play">Play</a>
@@ -24,8 +24,18 @@
   <main>
     <section data-view="" data-title="Timer" class="timer">
       <h1 tabindex="-1" class="visually-hidden">Timer</h1>
-      <div class="timer-main">
-        <h2 class="small">Scramble</h2>
+      <aside class="box session-box" aria-label="Session">
+        <div class="box-head">
+          <label for="session-select" class="visually-hidden">Session</label>
+          <select id="session-select"></select>
+          <button id="session-new" title="New session" aria-label="New session">+</button>
+        </div>
+        <p id="session-note" class="error" hidden>Solves are not being saved: this browser is blocking storage.</p>
+        <dl class="stats" id="stats"></dl>
+        <ol class="recent" id="recent" reversed></ol>
+        <p class="box-foot"><a href="#/solves">All solves</a></p>
+      </aside>
+      <div class="box timer-main">
         <div id="practice-scramble">-</div>
         <p class="small" id="practice-phase"></p>
         <p id="practice-time">0.00</p>
@@ -36,19 +46,13 @@
           <button id="reset-cube">Reset cube</button>
         </div>
       </div>
-      <div id="practice-cube" aria-label="3D view of your cube"></div>
+      <div class="box" id="practice-cube" aria-label="3D view of your cube"></div>
     </section>
 
     <section data-view="solves" data-title="Solves" hidden>
       <h1 tabindex="-1">Solves</h1>
-      <div class="row">
-        <label for="session-select">Session</label>
-        <select id="session-select"></select>
-        <button id="session-new">New session</button>
-      </div>
-      <p id="session-note" class="error" hidden>Solves are not being saved: this browser is blocking storage.</p>
-      <dl class="stats" id="stats"></dl>
-      <div class="scroll">
+      <p class="small">Session: <strong id="solves-session"></strong>. Switch sessions in the panel on the <a href="#/">Timer</a>.</p>
+      <div class="box scroll">
         <table>
           <thead><tr><th>#</th><th>Time (s)</th><th>Moves</th><th>TPS</th><th>Scramble</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
           <tbody id="solves"></tbody>

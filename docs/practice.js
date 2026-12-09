@@ -79,7 +79,6 @@ function render() {
     else if (i === step && (off || done)) state = s.turns === 2 && done % 2 && !off ? 'half' : 'wrong';
     else if (i === step) state = 'current';
     el.className = `move ${state}`;
-    el.dataset.face = s.face; // styles.css colours each move by its face
     return el;
   }));
   if (off) {
@@ -263,6 +262,15 @@ function renderSession() {
     return row;
   }).reverse());
   $('solves-empty').hidden = s.solves.length > 0;
+  $('solves-session').textContent = s.name;
+  // Last 12 times in the Timer's side panel, newest first.
+  const from = Math.max(0, s.solves.length - 12);
+  $('recent').replaceChildren(...s.solves.slice(from).map((v, k) => {
+    const li = document.createElement('li');
+    li.value = from + k + 1;
+    li.append(timeButton(v, from + k));
+    return li;
+  }).reverse());
 }
 
 function download(name, csv) {
@@ -307,6 +315,10 @@ $('solves').addEventListener('click', (e) => {
   current().solves.splice(Number(btn.dataset.index), 1);
   persist();
   renderSession();
+});
+$('recent').addEventListener('click', (e) => {
+  const open = e.target.closest('button[data-detail]');
+  if (open) showSolve(Number(open.dataset.detail));
 });
 $('export-session').addEventListener('click', () =>
   download(`cubeup-${current().name.replace(/[^\w-]+/g, '_')}.csv`, toCsv([current()])));
