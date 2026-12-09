@@ -54,12 +54,16 @@ function disconnected() {
   $('cube-battery').textContent = '—';
 }
 
+// Every move, from a smart cube or the virtual cube (virtual.js), turns the 3D cubes.
+document.addEventListener('cube-move', (e) => {
+  players.forEach((p) => p.experimentalAddMove(e.detail));
+  moves = [...moves, e.detail].slice(-12);
+  $('cube-moves').textContent = moves.join(' ');
+});
+
 function onEvent(event) {
   if (event.type === 'MOVE') {
-    players.forEach((p) => p.experimentalAddMove(event.move));
     document.dispatchEvent(new CustomEvent('cube-move', { detail: event.move }));
-    moves = [...moves, event.move].slice(-12);
-    $('cube-moves').textContent = moves.join(' ');
   } else if (event.type === 'BATTERY') {
     $('cube-battery').textContent = `${event.batteryLevel}%`;
   } else if (event.type === 'DISCONNECT') {

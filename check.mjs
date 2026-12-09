@@ -13,7 +13,7 @@ assert.equal(dialogs.length, 4);
 
 // Every element id the scripts look up must exist in the page.
 const ids = new Set(all(/\bid="([^"]+)"/g));
-for (const f of ['app.js', 'cube.js', 'practice.js']) {
+for (const f of ['app.js', 'cube.js', 'practice.js', 'virtual.js']) {
   const js = readFileSync(new URL(`docs/${f}`, import.meta.url), 'utf8');
   for (const m of js.matchAll(/(?:\$|getElementById)\('([^']+)'\)/g)) assert(ids.has(m[1]), `${f} uses missing id "${m[1]}"`);
 }

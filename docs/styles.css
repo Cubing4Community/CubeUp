@@ -218,3 +218,12 @@ button.link:hover { text-decoration: underline; background: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Virtual cube ===== */
+#virtual-toggle[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.keymap { text-align: center; margin: 1rem 0 0; line-height: 2; animation: enter .25s var(--ease); }
+kbd {
+  display: inline-block; min-width: 1.6em; padding: 0 .35em; border-radius: 3px; text-align: center;
+  font: 500 .8rem/1.6 Rubik, system-ui, sans-serif; color: var(--strong);
+  background: var(--box-head); border: 1px solid var(--control); border-bottom-width: 2px;
+}
