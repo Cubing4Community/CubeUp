@@ -37,7 +37,7 @@ function route(focus) {
   document.title = `${view.dataset.title} · CubeUp`;
   if (focus) view.querySelector('h1').focus();
   if (view.dataset.view === 'arena') newScramble();
-  if (view.dataset.view === '') newScramble('practice-scramble'); // the Timer is the start page
+  if (view.dataset.view === 'timer') newScramble('practice-scramble');
 }
 
 document.addEventListener('click', (e) => {

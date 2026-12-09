@@ -63,7 +63,8 @@ nav .cube-button { margin-left: auto; }
 /* ===== Page and panels ===== */
 main { flex: 1; width: 100%; padding: 1rem 1.5rem 1.5rem; display: flex; flex-direction: column; }
 main > section { animation: enter .3s var(--ease); }
-main > section:not(.timer) { width: 100%; max-width: 72rem; margin: 0 auto; }
+main > section:not(.timer, .landing) { width: 100%; max-width: 72rem; margin: 0 auto; }
+main > .landing { width: 100%; max-width: 76rem; margin: 0 auto; }
 .box { background: var(--box); border-radius: 6px; box-shadow: var(--shadow); transition: box-shadow .2s; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
@@ -106,17 +107,42 @@ td button { min-height: 0; padding: .1rem .5rem; font-size: .8125rem; }
 
 /* ===== Timer: session panel | time | cube ===== */
 /* Fills the window: panels stretch to the full height below the nav. */
-.timer {
-  flex: 1; display: grid; gap: 1rem; align-items: stretch;
+.timer-grid {
+  display: grid; gap: 1rem; align-items: stretch;
   grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr) minmax(18rem, 28rem);
   min-height: calc(100vh - var(--header) - 2.5rem);
 }
-.timer > * { animation: rise .4s var(--ease) backwards; }
-.timer > :nth-child(3) { animation-delay: .05s; }
-.timer > :nth-child(4) { animation-delay: .1s; }
+.timer-grid > * { animation: rise .4s var(--ease) backwards; }
+.timer-grid > :nth-child(2) { animation-delay: .05s; }
+.timer-grid > :nth-child(3) { animation-delay: .1s; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-@media (max-width: 64rem) { .timer { grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr); } #practice-cube { grid-column: 1 / -1; min-height: 20rem; } }
-@media (max-width: 44rem) { .timer { grid-template-columns: 1fr; min-height: 0; } .session-box { order: 2; } }
+@media (max-width: 64rem) { .timer-grid { grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr); } #practice-cube { grid-column: 1 / -1; min-height: 20rem; } }
+@media (max-width: 44rem) { .timer-grid { grid-template-columns: 1fr; min-height: 0; } .session-box { order: 2; } }
+
+/* Full solves table under the timer. */
+.solves-area { margin-top: 2rem; scroll-margin-top: 1rem; }
+.solves-area h2 { font-size: 1.15rem; font-weight: 500; margin: 0 0 .75rem; }
+.solves-area .row { margin-top: 1rem; }
+
+/* ===== Landing ===== */
+.landing { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; align-content: center; flex: 1; padding: 2rem 0; }
+@media (max-width: 52rem) { .landing { grid-template-columns: 1fr; } }
+.landing h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.025em; margin-bottom: 1.25rem; }
+.lede { font-size: 1.15rem; max-width: 34rem; margin-bottom: 1.75rem; }
+.landing-intro { animation: rise .5s var(--ease) backwards; }
+.landing-demo { padding: 1.75rem 2rem; text-align: center; animation: rise .5s var(--ease) .1s backwards; }
+.demo-label { text-align: left; margin: 0 0 .75rem; }
+.demo-scramble { font: 500 1.35rem/1.6 Rubik, system-ui, sans-serif; color: var(--strong); margin: 0; }
+.demo-scramble .move.current { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(-4px); } }
+.demo-time { font: 600 clamp(4rem, 9vw, 6.5rem)/1.1 Rubik, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--good); margin: .5rem 0; }
+.landing-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem 2rem; margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--control); animation: rise .5s var(--ease) .2s backwards; }
+.landing-facts dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.landing-facts dd { margin: .2rem 0 0; color: var(--strong); }
+a.button { display: inline-flex; align-items: center; min-height: 2.25rem; padding: .375rem .9rem; border-radius: 3px; font-weight: 500; background: var(--button); color: var(--strong); transition: filter .15s, transform .1s var(--ease); }
+a.button.primary { background: var(--accent); color: var(--on-accent); }
+a.button:hover { text-decoration: none; filter: brightness(1.08); }
+a.button:active { transform: scale(.96); }
 
 .session-box { overflow: hidden; display: flex; flex-direction: column; }
 .box-head { display: flex; gap: .25rem; padding: .5rem; background: var(--box-head); border-bottom: 1px solid var(--line); }
@@ -166,7 +192,8 @@ td button { min-height: 0; padding: .1rem .5rem; font-size: .8125rem; }
 
 /* While a solve runs, show only the time. */
 body:has(#practice-time[data-phase="solve"]) header,
-body:has(#practice-time[data-phase="solve"]) .timer > :not(.timer-main),
+body:has(#practice-time[data-phase="solve"]) .timer-grid > :not(.timer-main),
+body:has(#practice-time[data-phase="solve"]) .solves-area,
 body:has(#practice-time[data-phase="solve"]) .timer-main > :not(#practice-time, #practice-stat) { visibility: hidden; }
 
 /* ===== Pop-ups ===== */

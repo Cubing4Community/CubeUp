@@ -316,6 +316,7 @@ $('solves').addEventListener('click', (e) => {
   persist();
   renderSession();
 });
+$('jump-solves').addEventListener('click', () => $('all-solves').scrollIntoView({ behavior: 'smooth' }));
 $('recent').addEventListener('click', (e) => {
   const open = e.target.closest('button[data-detail]');
   if (open) showSolve(Number(open.dataset.detail));

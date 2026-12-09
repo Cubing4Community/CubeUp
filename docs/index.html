@@ -16,8 +16,7 @@
   <header>
     <nav aria-label="Main">
       <a href="#/" class="brand">CubeUp</a>
-      <a href="#/">Timer</a>
-      <a href="#/solves">Solves</a>
+      <a href="#/timer">Timer</a>
       <a href="#/play">Play</a>
       <a href="#/leaderboard">Leaderboard</a>
       <button data-open="pair" class="cube-button">Cube: <span data-cube-status>Not connected</span></button>
@@ -25,8 +24,32 @@
   </header>
 
   <main>
-    <section data-view="" data-title="Timer" class="timer">
+    <section data-view="" data-title="Smart cube timer and 1v1 races" class="landing">
+      <div class="landing-intro">
+        <h1 tabindex="-1">Time your smart cube. Race it soon.</h1>
+        <p class="lede">CubeUp follows your Bluetooth cube turn by turn: it checks your scramble, runs WCA inspection, stops the clock when the cube is solved and splits the solve into cross, F2L, OLL and PLL.</p>
+        <div class="actions">
+          <a class="button primary" href="#/timer">Open the timer</a>
+          <button data-open="pair">Connect a cube</button>
+        </div>
+      </div>
+      <div class="landing-demo box" aria-hidden="true">
+        <p class="small demo-label">Example solve</p>
+        <p class="demo-scramble"><span class="move done">R</span> <span class="move done">U'</span> <span class="move done">F2</span> <span class="move current">L</span> <span class="move">D2</span> <span class="move">B'</span> <span class="move">R2</span></p>
+        <p class="demo-time">11.84</p>
+        <p class="small">61 moves · 5.15 TPS · cross 1.92 · F2L 6.40 · OLL 1.71 · PLL 1.81</p>
+      </div>
+      <dl class="landing-facts">
+        <div><dt>Cubes</dt><dd>GAN, QiYi (beta), MoYu, GoCube, Giiker</dd></div>
+        <div><dt>Browser</dt><dd>Chrome or Edge, on a computer or Android</dd></div>
+        <div><dt>Your times</dt><dd>Kept in this browser, export to CSV any time</dd></div>
+        <div><dt>1v1</dt><dd>Same-scramble races with ratings, in progress</dd></div>
+      </dl>
+    </section>
+
+    <section data-view="timer" data-title="Timer" class="timer">
       <h1 tabindex="-1" class="visually-hidden">Timer</h1>
+      <div class="timer-grid">
       <aside class="box session-box" aria-label="Session">
         <div class="box-head">
           <label for="session-select" class="visually-hidden">Session</label>
@@ -36,7 +59,7 @@
         <p id="session-note" class="error" hidden>Solves are not being saved: this browser is blocking storage.</p>
         <dl class="stats" id="stats"></dl>
         <ol class="recent" id="recent" reversed></ol>
-        <p class="box-foot"><a href="#/solves">All solves</a></p>
+        <p class="box-foot"><button class="link" id="jump-solves">All solves ↓</button></p>
       </aside>
       <div class="box timer-main">
         <div id="practice-scramble">-</div>
@@ -50,26 +73,25 @@
         </div>
       </div>
       <div class="box" id="practice-cube" aria-label="3D view of your cube"></div>
-    </section>
+      </div>
 
-    <section data-view="solves" data-title="Solves" hidden>
-      <h1 tabindex="-1">Solves</h1>
-      <p class="small">Session: <strong id="solves-session"></strong>. Switch sessions in the panel on the <a href="#/">Timer</a>.</p>
+      <div class="solves-area" id="all-solves">
+      <h2>All solves in <span id="solves-session"></span></h2>
       <div class="box scroll">
         <table>
           <thead><tr><th>#</th><th>Time (s)</th><th>Moves</th><th>TPS</th><th>Scramble</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
           <tbody id="solves"></tbody>
         </table>
       </div>
-      <p id="solves-empty">No solves yet. Time one on the <a href="#/">Timer</a>.</p>
-      <h2>This session</h2>
+      <p id="solves-empty">No solves yet. Scramble your cube and solve it to fill this table.</p>
       <div class="row">
-        <button id="session-rename">Rename</button>
+        <button id="session-rename">Rename session</button>
         <button id="export-session">Export CSV</button>
+        <button id="export-all">Export all sessions</button>
         <button id="session-delete">Delete session</button>
       </div>
-      <p><button id="export-all">Export all sessions as CSV</button></p>
       <p class="small">Solves are saved in this browser only. Clearing site data deletes them, so export a CSV to keep a copy.</p>
+      </div>
     </section>
 
     <section data-view="play" data-title="Play" hidden>
@@ -157,7 +179,7 @@
     <ul class="links">
       <li><a href="#/play">Play again</a></li>
       <li><a href="#/leaderboard">Leaderboard</a></li>
-      <li><a href="#/">Timer</a></li>
+      <li><a href="#/timer">Timer</a></li>
     </ul>
     <form method="dialog"><button>Close</button></form>
   </dialog>
