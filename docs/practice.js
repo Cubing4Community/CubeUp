@@ -79,6 +79,7 @@ function render() {
     else if (i === step && (off || done)) state = s.turns === 2 && done % 2 && !off ? 'half' : 'wrong';
     else if (i === step) state = 'current';
     el.className = `move ${state}`;
+    el.dataset.face = s.face; // styles.css colours each move by its face
     return el;
   }));
   if (off) {
