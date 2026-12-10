@@ -1,0 +1,40 @@
+/* Seasonal theme. Remove this file and its <link> in index.html to go back. */
+:root {
+  --steel: #2f6b4a; --deep: #1f5e3b; --mist: #eef3ef; --ink: #142019; --soft: #3d4a42;
+  --red: #a4161a; --gold: #c9a227;
+  --glass: rgb(255 255 255 / .9); /* frosted white; the default 60% turns grey on the dark sky */
+}
+body {
+  background: radial-gradient(circle at 15% 0%, #a4161a55, transparent 45%),
+    radial-gradient(circle at 85% 100%, #2f6b4a88, transparent 50%),
+    linear-gradient(#0e2a1f, #0b1d2a) fixed;
+}
+/* Text that sits on the dark sky rather than on a card. */
+[data-view] > h1, [data-view] > p { color: #fff; }
+
+/* Falling snow over everything; clicks pass through. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 120px, #fff, transparent),
+    radial-gradient(4px 4px at 160px 60px, #fffc, transparent),
+    radial-gradient(2px 2px at 230px 180px, #fff, transparent),
+    radial-gradient(3px 3px at 60px 210px, #fffd, transparent);
+  background-size: 260px 260px;
+  animation: snow 18s linear infinite;
+}
+@keyframes snow { to { background-position: 40px 260px; } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* Candy-cane trim along the top of the header. */
+header { border-top: 0; overflow: hidden; }
+header::before {
+  content: ""; display: block; height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 10px, #fff 10px 20px);
+}
+nav a:first-child::after { content: " ❄" / ""; color: var(--steel); }
+
+.primary, .actions a.primary { background: var(--red); border-color: var(--red); }
+.card { border-top: 3px solid var(--gold); }
+.move.current { border-color: var(--red); }
